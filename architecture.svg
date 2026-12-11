@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ED8B00"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1D8102"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D13239"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="860" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="640" y="36" text-anchor="middle" fill="#232F3E" font-size="26" font-weight="700">Amazon Redshift — Analytics Warehouse Reference Architecture</text>
+  <text x="640" y="60" text-anchor="middle" fill="#555555" font-size="13">Analysts query billions of rows with SQL · data loads from S3, RDS zero-ETL &amp; Kinesis · two Availability Zones</text>
+
+  <!-- Users -->
+  <g>
+    <rect x="364" y="66" width="52" height="34" rx="3" fill="#FFFFFF" stroke="#232F3E" stroke-width="2"/>
+    <rect x="356" y="100" width="68" height="5" rx="2" fill="#232F3E"/>
+    <text x="390" y="124" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="600">Data Engineers · ETL Jobs</text>
+    <text x="428" y="82" fill="#232F3E" font-size="13">raw data · files</text>
+    <polyline points="390,128 390,170 450,170 450,180" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="420" y="160" text-anchor="middle" fill="#232F3E" font-size="12">upload data</text>
+
+    <rect x="864" y="66" width="52" height="34" rx="3" fill="#FFFFFF" stroke="#232F3E" stroke-width="2"/>
+    <rect x="856" y="100" width="68" height="5" rx="2" fill="#232F3E"/>
+    <text x="890" y="124" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="600">Analysts &amp; BI Tools</text>
+    <text x="928" y="82" fill="#232F3E" font-size="13">SQL · dashboards</text>
+    <polyline points="890,128 890,300 1042,300 1042,462" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="966" y="292" text-anchor="middle" fill="#232F3E" font-size="12">SQL · JDBC/ODBC</text>
+  </g>
+
+  <!-- AWS Cloud -->
+  <g>
+    <rect x="300" y="150" width="960" height="660" fill="none" stroke="#232F3E" stroke-width="2"/>
+    <rect x="312" y="162" width="28" height="28" fill="#232F3E"/>
+    <text x="326" y="181" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">aws</text>
+    <text x="348" y="183" fill="#232F3E" font-size="16" font-weight="700">AWS Cloud</text>
+  </g>
+
+  <!-- Top row: S3 / Kinesis / RDS / CloudWatch -->
+  <g>
+    <g transform="translate(450,208)">
+      <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#3F9C35"/>
+      <path d="M-14,-8 L14,-8 L10,12 L-10,12 Z" fill="#FFFFFF"/>
+      <ellipse cx="0" cy="-8" rx="14" ry="4" fill="#FFFFFF"/>
+    </g>
+    <text x="450" y="252" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">Amazon S3</text>
+    <text x="450" y="268" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">Data lake · staging</text>
+
+    <g transform="translate(650,208)">
+      <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#FF9900"/>
+      <path d="M-14,-10 H8 M8,-10 l-5,-4 M8,-10 l-5,4 M-14,0 H8 M8,0 l-5,-4 M8,0 l-5,4 M-14,10 H8 M8,10 l-5,-4 M8,10 l-5,4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+    <text x="650" y="252" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">Kinesis Data Streams</text>
+    <text x="650" y="268" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">Streaming ingestion</text>
+
+    <g transform="translate(850,208)">
+      <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#3B48CC"/>
+      <path d="M-13,-8 V8 Q-13,14 0,14 Q13,14 13,8 V-8" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-8" rx="13" ry="4.5" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+    <text x="850" y="252" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">Amazon RDS · Aurora</text>
+    <text x="850" y="268" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">Zero-ETL source</text>
+
+    <g transform="translate(1060,208)">
+      <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#8C4FFF"/>
+      <circle cx="0" cy="-9" r="9" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+      <path d="M0,-9 V0 L6,4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+    <text x="1060" y="252" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">CloudWatch</text>
+    <text x="1060" y="268" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">Metrics · logs · alarms</text>
+
+    <!-- top-row arrows -->
+    <polyline points="450,236 450,330 617,330 617,462" fill="none" stroke="#1D8102" stroke-width="1.5" marker-end="url(#arrG)"/>
+    <text x="533" y="322" text-anchor="middle" fill="#1D8102" font-size="12" font-weight="700">COPY · Spectrum</text>
+    <polyline points="650,236 650,300 700,300 700,462" fill="none" stroke="#ED8B00" stroke-width="1.5" marker-end="url(#arrO)"/>
+    <text x="675" y="292" text-anchor="middle" fill="#ED8B00" font-size="12" font-weight="700">streaming</text>
+    <polyline points="850,236 850,340 1000,340 1000,462" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="925" y="332" text-anchor="middle" fill="#232F3E" font-size="12">zero-ETL</text>
+    <!-- CloudWatch metrics (dashed, from AZ2 workgroup) -->
+    <polyline points="1090,544 1090,270 1032,270 1032,236" fill="none" stroke="#232F3E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text x="1112" y="262" text-anchor="middle" fill="#232F3E" font-size="12">metrics + logs</text>
+  </g>
+
+  <!-- Left rail inside AWS cloud: KMS / Secrets Manager -->
+  <g>
+    <g transform="translate(348,388)">
+      <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#D13239"/>
+      <circle cx="-7" cy="-7" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+      <path d="M-2,-2 L12,12 M7,7 l4,0 M11,11 l0,4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+    <text x="348" y="434" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">AWS KMS</text>
+    <text x="348" y="448" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">Encryption keys</text>
+
+    <g transform="translate(348,478)">
+      <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#FF9900"/>
+      <rect x="-12" y="-2" width="24" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+      <path d="M-7,-2 V-8 a7,7 0 0 1 14,0 V-2" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cx="0" cy="6" r="2.5" fill="#FFFFFF"/>
+    </g>
+    <text x="348" y="524" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">Secrets Manager</text>
+    <text x="348" y="538" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">DB credentials</text>
+
+    <!-- KMS -> managed storage -->
+    <polyline points="376,388 410,388 410,700 593,700" fill="none" stroke="#D13239" stroke-width="1.5" marker-end="url(#arrR)"/>
+    <text x="500" y="380" text-anchor="middle" fill="#D13239" font-size="11" font-weight="700">encrypts at rest</text>
+    <!-- Secrets Manager -> workgroup -->
+    <polyline points="376,478 410,478 410,520 546,520" fill="none" stroke="#232F3E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text x="480" y="540" text-anchor="middle" fill="#232F3E" font-size="11">credentials</text>
+  </g>
+
+  <!-- VPC -->
+  <g>
+    <rect x="400" y="330" width="850" height="470" fill="none" stroke="#1D8102" stroke-width="2.5"/>
+    <text x="414" y="352" fill="#1D8102" font-size="14" font-weight="700">VPC  10.0.0.0/16</text>
+
+    <!-- AZ 1 -->
+    <rect x="415" y="365" width="405" height="425" fill="#F7FAFD" stroke="#2E73B8" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="617" y="384" text-anchor="middle" fill="#2E73B8" font-size="14" font-weight="700">Availability Zone 1</text>
+    <!-- AZ 2 -->
+    <rect x="840" y="365" width="405" height="425" fill="#F7FAFD" stroke="#2E73B8" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="1042" y="384" text-anchor="middle" fill="#2E73B8" font-size="14" font-weight="700">Availability Zone 2</text>
+
+    <!-- Subnets AZ-1 -->
+    <rect x="425" y="392" width="385" height="70" fill="#E6F2E6"/>
+    <text x="437" y="410" fill="#2F6B2F" font-size="13" font-weight="700">Public subnet</text>
+    <rect x="425" y="470" width="385" height="130" fill="#FFF1E0"/>
+    <text x="437" y="488" fill="#8A5A00" font-size="13" font-weight="700">Analytics subnet (private)</text>
+    <rect x="425" y="608" width="385" height="172" fill="#EDEFF5"/>
+    <text x="437" y="626" fill="#3B3B6D" font-size="13" font-weight="700">Data subnet (private)</text>
+    <!-- Subnets AZ-2 -->
+    <rect x="850" y="392" width="385" height="70" fill="#E6F2E6"/>
+    <text x="862" y="410" fill="#2F6B2F" font-size="13" font-weight="700">Public subnet</text>
+    <rect x="850" y="470" width="385" height="130" fill="#FFF1E0"/>
+    <text x="862" y="488" fill="#8A5A00" font-size="13" font-weight="700">Analytics subnet (private)</text>
+    <rect x="850" y="608" width="385" height="172" fill="#EDEFF5"/>
+    <text x="862" y="626" fill="#3B3B6D" font-size="13" font-weight="700">Data subnet (private)</text>
+
+    <!-- NAT Gateways -->
+    <g transform="translate(617,434)">
+      <rect x="-20" y="-20" width="40" height="40" rx="8" fill="#8C4FFF"/>
+      <path d="M-12,-6 H8 M8,-6 l-5,-4 M8,-6 l-5,4 M12,8 H-8 M-8,8 l5,-4 M-8,8 l5,4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+    <text x="645" y="438" fill="#232F3E" font-size="12">NAT Gateway</text>
+    <g transform="translate(1042,434)">
+      <rect x="-20" y="-20" width="40" height="40" rx="8" fill="#8C4FFF"/>
+      <path d="M-12,-6 H8 M8,-6 l-5,-4 M8,-6 l-5,4 M12,8 H-8 M-8,8 l5,-4 M-8,8 l5,4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+    <text x="1070" y="438" fill="#232F3E" font-size="12">NAT Gateway</text>
+
+    <!-- Serverless workgroups -->
+    <g>
+      <g transform="translate(570,520)">
+        <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#FF9900"/>
+        <rect x="-13" y="-10" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="-1" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="8" width="16" height="4" rx="2" fill="#FFFFFF"/>
+      </g>
+      <g transform="translate(665,520)">
+        <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#FF9900"/>
+        <rect x="-13" y="-10" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="-1" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="8" width="16" height="4" rx="2" fill="#FFFFFF"/>
+      </g>
+      <text x="617" y="562" text-anchor="middle" fill="#232F3E" font-size="12">Serverless Workgroup</text>
+      <text x="617" y="578" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">RPU compute · auto-scales</text>
+      <g transform="translate(995,520)">
+        <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#FF9900"/>
+        <rect x="-13" y="-10" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="-1" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="8" width="16" height="4" rx="2" fill="#FFFFFF"/>
+      </g>
+      <g transform="translate(1090,520)">
+        <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#FF9900"/>
+        <rect x="-13" y="-10" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="-1" width="26" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="-13" y="8" width="16" height="4" rx="2" fill="#FFFFFF"/>
+      </g>
+      <text x="1042" y="562" text-anchor="middle" fill="#232F3E" font-size="12">Serverless Workgroup</text>
+      <text x="1042" y="578" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">RPU compute · auto-scales</text>
+    </g>
+
+    <!-- Managed storage + namespaces -->
+    <g>
+      <g transform="translate(617,690)">
+        <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#3B48CC"/>
+        <ellipse cx="0" cy="-10" rx="13" ry="4.5" fill="#FFFFFF"/>
+        <ellipse cx="0" cy="0" rx="13" ry="4.5" fill="#FFFFFF" opacity="0.7"/>
+        <ellipse cx="0" cy="10" rx="13" ry="4.5" fill="#FFFFFF" opacity="0.45"/>
+      </g>
+      <text x="617" y="736" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">Redshift-managed storage</text>
+      <text x="617" y="752" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">Namespace · databases · users</text>
+      <g transform="translate(1042,690)">
+        <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#3B48CC"/>
+        <ellipse cx="0" cy="-10" rx="13" ry="4.5" fill="#FFFFFF"/>
+        <ellipse cx="0" cy="0" rx="13" ry="4.5" fill="#FFFFFF" opacity="0.7"/>
+        <ellipse cx="0" cy="10" rx="13" ry="4.5" fill="#FFFFFF" opacity="0.45"/>
+      </g>
+      <text x="1042" y="736" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="700">Redshift-managed storage</text>
+      <text x="1042" y="752" text-anchor="middle" fill="#555555" font-size="11" font-style="italic">Namespace · databases · users</text>
+    </g>
+
+    <!-- In-VPC traffic arrows -->
+    <line x1="617" y1="544" x2="617" y2="664" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="652" y="612" fill="#232F3E" font-size="11">read / write</text>
+    <line x1="1042" y1="544" x2="1042" y2="664" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="1077" y="612" fill="#232F3E" font-size="11">read / write</text>
+  </g>
+
+  <!-- Legend -->
+  <text x="640" y="838" text-anchor="middle" fill="#555555" font-size="12">RPU = Redshift Processing Unit · Compute scales automatically · Storage and compute scale independently</text>
+</svg>
